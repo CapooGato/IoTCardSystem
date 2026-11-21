@@ -39,7 +39,7 @@ public class CardService {
 
     private Card generateCard(CardAccessLevel accessLevel){
        return Card.builder()
-                .cardUID(UUID.randomUUID())
+                .cardUUID(UUID.randomUUID())
                 .status(CardStatus.INACTIVE)
                 .accessLevel(accessLevel)
                 .validTo(LocalDateTime.now(ZoneId.systemDefault()).plusMonths(6))
@@ -77,8 +77,17 @@ public class CardService {
     }
 
     public CardDTO updateCardStatus(CardStatusRequest request){
-        Card card  = cardRepository.findById(request.getId()).orElseThrow(() -> new ResourceNotFoundException("Card id not found"));
+        Card card  = cardRepository.findById(request.getId()).orElseThrow(
+                () -> new ResourceNotFoundException("Card id not found"));
         card.setStatus(request.getStatus());
         return CardMapper.toDto(cardRepository.save(card));
     }
+
+    public boolean verifyCardUUIDFromString(String cardUUID){
+        UUID uuid = UUID.fromString(cardUUID);
+        return cardRepository.findByCardUUID(uuid)
+                .map(card -> true)
+                .orElseThrow(() -> new ResourceNotFoundException("Card with given UUID not found."));
+    }
+
 }

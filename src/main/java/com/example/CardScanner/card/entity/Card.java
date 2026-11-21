@@ -18,7 +18,7 @@ import java.util.UUID;
 public class Card {
     @Id @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
-    private UUID cardUID;
+    private UUID cardUUID;
 
     @OneToOne(mappedBy = "card")
     private User user;

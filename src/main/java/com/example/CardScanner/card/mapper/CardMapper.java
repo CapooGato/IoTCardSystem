@@ -11,7 +11,7 @@ public class CardMapper {
     public static CardDTO toDto(Card card){
         return CardDTO.builder()
                 .id(card.getId())
-                .cardUID(card.getCardUID())
+                .cardUUID(card.getCardUUID())
                 .userId(card.getUser() != null ? card.getUser().getId() : null)
                 .status(card.getStatus())
                 .accessLevel(card.getAccessLevel())
@@ -22,7 +22,7 @@ public class CardMapper {
     public static Card toEntity(CardDTO cardDTO){
         return Card.builder()
                 .id(cardDTO.getId())
-                .cardUID(cardDTO.getCardUID())
+                .cardUUID(cardDTO.getCardUUID())
                 .status(cardDTO.getStatus())
                 .accessLevel(cardDTO.getAccessLevel())
                 .validTo(cardDTO.getValidTo())
