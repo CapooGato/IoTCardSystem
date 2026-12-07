@@ -1,4 +1,4 @@
-package com.example.CardScanner.frontend.auth;
+package com.example.CardScanner.auth;
 
 import com.example.CardScanner.card.service.CardService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -6,15 +6,14 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
-public class ViewsController{
+public class AuthController {
 
     private final CardService cardService;
 
     @Autowired
-    public ViewsController(CardService cardService) {
+    public AuthController(CardService cardService) {
         this.cardService = cardService;
     }
 
@@ -22,12 +21,11 @@ public class ViewsController{
     public String loginPage() {
         return "login";
     }
-
-    @ResponseBody
     @PostMapping("/login")
-    public String loginPageForm(@RequestParam("cardUUID") String cardUUID) {
-        if(cardService.verifyCardUUIDFromString(cardUUID)){
-            return "success";
+    public String login(@RequestParam("cardUUID") String cardUUID){
+        boolean isValid = cardService.verifyCardUUIDFromString(cardUUID);
+        if(isValid){
+            return cardService.getCardAccessLevelByCardUUID(cardUUID).toLowerCase();
         }
         return "failed";
     }
