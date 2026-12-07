@@ -16,7 +16,7 @@ import java.util.UUID;
 @Builder
 public class CardDTO {
     private Long id;
-    private UUID cardUID;
+    private UUID cardUUID;
     private Long userId;
     private CardStatus status;
     private CardAccessLevel accessLevel;

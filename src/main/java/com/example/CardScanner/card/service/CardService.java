@@ -6,6 +6,7 @@ import com.example.CardScanner.card.dto.CardStatusRequest;
 import com.example.CardScanner.card.entity.Card;
 import com.example.CardScanner.card.entity.CardAccessLevel;
 import com.example.CardScanner.card.entity.CardStatus;
+import com.example.CardScanner.card.exception.InvalidCardUUIDException;
 import com.example.CardScanner.card.mapper.CardMapper;
 import com.example.CardScanner.shared.ResourceNotFoundException;
 import com.example.CardScanner.card.repository.CardRepository;
@@ -39,7 +40,7 @@ public class CardService {
 
     private Card generateCard(CardAccessLevel accessLevel){
        return Card.builder()
-                .cardUID(UUID.randomUUID())
+                .cardUUID(UUID.randomUUID())
                 .status(CardStatus.INACTIVE)
                 .accessLevel(accessLevel)
                 .validTo(LocalDateTime.now(ZoneId.systemDefault()).plusMonths(6))
@@ -77,8 +78,21 @@ public class CardService {
     }
 
     public CardDTO updateCardStatus(CardStatusRequest request){
-        Card card  = cardRepository.findById(request.getId()).orElseThrow(() -> new ResourceNotFoundException("Card id not found"));
+        Card card  = cardRepository.findById(request.getId()).orElseThrow(
+                () -> new ResourceNotFoundException("Card not found"));
         card.setStatus(request.getStatus());
         return CardMapper.toDto(cardRepository.save(card));
     }
+
+    public boolean verifyCardUUIDFromString(String cardUUID){
+        UUID uuid = UUID.fromString(cardUUID);
+        return cardRepository.findByCardUUID(uuid).isPresent();
+    }
+
+    public String getCardAccessLevelByCardUUID(String cardUUID){
+        Card card = cardRepository.findAccessLevelByCardUUID(UUID.fromString(cardUUID)).orElseThrow(
+                () -> new ResourceNotFoundException("Card not found"));
+        return card.getAccessLevel().name();
+    }
+
 }
